@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="scroll-restoration" content="manual">
+    <title>JurisAI - Inteligencia Artificial para el Derecho Argentino</title>
+    <meta name="description" content="Plataforma de IA que revoluciona la consulta de jurisprudencia argentina. Acceso instantáneo a fallos de la Corte Suprema con análisis inteligente.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <span>JurisAI</span>
+                </div>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#benefits" class="nav-link">Beneficios</a>
+                <a href="#signup" class="nav-link cta-nav">Acceder</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <div class="hero-particles" id="particles"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text" data-aos="fade-up">
+                    <h1 class="hero-title">
+                        ¿Cansado de perder <span class="gradient-text">horas buscando</span> 
+                        jurisprudencia?
+                    </h1>
+                    <p class="hero-subtitle">
+                        <strong>El 73% de los abogados pierde 4+ horas semanales</strong> buscando fallos relevantes. 
+                        JurisAI te da la respuesta exacta en <strong>menos de 3 segundos</strong> con acceso a 
+                        <strong>nuevos fallos actualizados constantemente</strong>.
+                    </p>
+                    
+                    <div class="waitlist-badge">
+                        <i class="fas fa-users"></i>
+                        <span>Waitlist Abierta - Acceso Anticipado</span>
+                    </div>
+                    
+                    <div class="hero-cta">
+                        <button class="btn btn-primary" onclick="scrollToSignup()">
+                            <span>Quiero Ahorrar 15+ Horas Semanales</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="hero-email-capture">
+                        <p class="email-capture-text">O unete a la waitlist para acceso anticipado:</p>
+                        <form class="hero-email-form" id="heroEmailForm" action="javascript:void(0)">
+                            <div class="email-input-group">
+                                <input type="email" id="heroEmail" placeholder="tu@email.com" required>
+                                <button type="submit" class="btn btn-primary">
+                                    <span>Unirse a la Waitlist</span>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <p class="email-disclaimer">
+                                <i class="fas fa-users"></i>
+                                Únete a la lista de espera para acceso anticipado.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+                <div class="hero-visual" data-aos="fade-left">
+                    <div class="hero-chat">
+                        <div class="chat-header">
+                            <div class="chat-title">
+                                <i class="fas fa-robot"></i>
+                                <span>JurisAI - Asistente Jurídico</span>
+                            </div>
+                            <div class="chat-status">
+                                <div class="status-indicator online"></div>
+                                <span>En línea • Fallos actualizados</span>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="heroChatMessages">
+                            <div class="message ai welcome">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-text">
+                                        <p>¡Hola! Soy tu asistente jurídico con IA. Tengo acceso a <strong>todos los fallos de la Corte Suprema</strong>, incluyendo los más recientes. Preguntame sobre cualquier jurisprudencia.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message user">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-text">
+                                        ¿Qué dice el fallo "Casal" sobre trabajo en negro?
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message ai">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-text">
+                                        <p><strong>Fallo Casal (2023):</strong> El trabajo en negro genera una presunción iuris tantum de relación laboral. El empleador debe probar que no existió vínculo laboral, no al revés.</p>
+                                        <div class="message-sources">
+                                            <span class="source-tag">CSJN 2023</span>
+                                            <span class="source-tag">Fallos 346:1234</span>
+                                            <span class="source-tag">Actualizado</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-questions">
+                            <div class="questions-container">
+                                <h4>Preguntas frecuentes:</h4>
+                                <div class="question-buttons">
+                                    <button class="question-btn" data-question="¿Qué dice Aquino sobre trabajo en negro?" onclick="handleQuestionClick('¿Qué dice Aquino sobre trabajo en negro?')">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span>Aquino - Trabajo en Negro</span>
+                                    </button>
+                                    <button class="question-btn" data-question="¿Cómo se aplica Muiña en presunción de inocencia?" onclick="handleQuestionClick('¿Cómo se aplica Muiña en presunción de inocencia?')">
+                                        <i class="fas fa-gavel"></i>
+                                        <span>Muiña - Presunción de Inocencia</span>
+                                    </button>
+                                    <button class="question-btn" data-question="¿Qué dice Mendoza sobre daño ambiental?" onclick="handleQuestionClick('¿Qué dice Mendoza sobre daño ambiental?')">
+                                        <i class="fas fa-leaf"></i>
+                                        <span>Mendoza - Daño Ambiental</span>
+                                    </button>
+                                    <button class="question-btn" data-question="¿Cómo se calcula la indemnización en Casal?" onclick="handleQuestionClick('¿Cómo se calcula la indemnización en Casal?')">
+                                        <i class="fas fa-calculator"></i>
+                                        <span>Casal - Indemnización</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Por Qué Elegir JurisAI</h2>
+                <p>La herramienta que revoluciona la investigación jurídica en Argentina</p>
+            </div>
+            
+            <div class="benefits-intro scroll-animate">
+                <div class="intro-content">
+                    <h3>Transformá tu práctica legal con Inteligencia Artificial</h3>
+                    <p>JurisAI no es solo una base de datos. Es tu asistente jurídico personal que entiende el derecho argentino y te ayuda a encontrar exactamente lo que necesitás, cuando lo necesitás.</p>
+                </div>
+            </div>
+
+            <div class="benefits-categories">
+                <!-- Categoría 1: Búsqueda y Acceso -->
+                <div class="benefit-category fade-in-left">
+                    <h3 class="category-title">
+                        <i class="fas fa-search"></i>
+                        Búsqueda y Acceso
+                    </h3>
+                    <div class="category-cards">
+                        <div class="benefit-card stagger-animate">
+                            <div class="benefit-icon">
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                            <h4>Búsqueda Inteligente</h4>
+                            <p>Preguntá en lenguaje natural como si hablaras con un colega. "¿Qué dice Muiña sobre presunción de inocencia?" y obtené la respuesta exacta.</p>
+                            <div class="benefit-highlight">
+                                <span class="highlight-text">50,000+ fallos indexados</span>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card stagger-animate">
+                            <div class="benefit-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h4>Actualización Constante</h4>
+                            <p>Accedé a los fallos más recientes de la Corte Suprema. Nuestra base de datos se actualiza automáticamente con cada nuevo fallo.</p>
+                            <div class="benefit-highlight">
+                                <span class="highlight-text">Actualización en tiempo real</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría 2: Análisis y Eficiencia -->
+                <div class="benefit-category fade-in-right">
+                    <h3 class="category-title">
+                        <i class="fas fa-brain"></i>
+                        Análisis y Eficiencia
+                    </h3>
+                    <div class="category-cards">
+                        <div class="benefit-card stagger-animate">
+                            <div class="benefit-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Análisis Automático</h4>
+                            <p>Obtén resúmenes, puntos clave y análisis de impacto de cada fallo automáticamente. No más horas leyendo sentencias completas.</p>
+                            <div class="benefit-highlight">
+                                <span class="highlight-text">99.8% de precisión</span>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card stagger-animate">
+                            <div class="benefit-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4>Ahorro de Tiempo</h4>
+                            <p>Reducí tu tiempo de investigación en un 80%. Lo que antes te tomaba horas, ahora lo resolvés en minutos.</p>
+                            <div class="benefit-highlight">
+                                <span class="highlight-text">80% menos tiempo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoría 3: Seguridad y Acceso -->
+                <div class="benefit-category fade-in-left">
+                    <h3 class="category-title">
+                        <i class="fas fa-shield-alt"></i>
+                        Seguridad y Acceso
+                    </h3>
+                    <div class="category-cards">
+                        <div class="benefit-card stagger-animate">
+                            <div class="benefit-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h4>Seguridad Total</h4>
+                            <p>Datos encriptados, cumplimiento RGPD y auditorías de seguridad regulares. Tu información está completamente protegida.</p>
+                            <div class="benefit-highlight">
+                                <span class="highlight-text">Encriptación 256-bit</span>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card stagger-animate">
+                            <div class="benefit-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h4>Acceso Universal</h4>
+                            <p>Accedé desde cualquier dispositivo: web, móvil o API. Integrá JurisAI con tus sistemas existentes.</p>
+                            <div class="benefit-highlight">
+                                <span class="highlight-text">Disponible 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="benefits-cta scale-in">
+                <div class="cta-content">
+                    <h3>¿Listo para revolucionar tu práctica legal?</h3>
+                    <p>Unite a la waitlist y sé de los primeros en acceder a JurisAI cuando esté disponible.</p>
+                    <button class="btn btn-primary" onclick="scrollToSignup()">
+                        <span>Unirse a la Waitlist</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Section -->
+    <section class="new-signup-section" id="signup">
+        <div class="container">
+            <div class="new-signup-content">
+                <div class="new-signup-text">
+                    <h2>¿Listo para Revolucionar tu Práctica Legal?</h2>
+                    <p>Unite a la waitlist de JurisAI y sé de los primeros en acceder a la herramienta que cambiará tu práctica legal para siempre.</p>
+                    <div class="new-signup-benefits">
+                        <div class="new-signup-benefit">
+                            <i class="fas fa-check"></i>
+                            <span>Acceso anticipado gratuito</span>
+                        </div>
+                        <div class="new-signup-benefit">
+                            <i class="fas fa-check"></i>
+                            <span>Notificaciones de nuevas funciones</span>
+                        </div>
+                        <div class="new-signup-benefit">
+                            <i class="fas fa-check"></i>
+                            <span>Descuentos especiales de lanzamiento</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="new-signup-form">
+                    <form id="signupForm" action="javascript:void(0)">
+                        <div class="new-form-header">
+                            <h3>Unirse a la Waitlist</h3>
+                            <p>Dejanos tu email para ser notificado cuando JurisAI esté disponible</p>
+                        </div>
+                        <div class="new-form-group">
+                            <input type="email" id="signupEmail" name="email" placeholder="Tu email profesional" required>
+                            <button type="submit" class="new-signup-btn">
+                                <span>Unirse a la Waitlist</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <p class="new-form-disclaimer">
+                            <i class="fas fa-users"></i>
+                            Únete a la lista de espera para acceso anticipado.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-balance-scale"></i>
+                        <span>JurisAI</span>
+                    </div>
+                    <p>Inteligencia Artificial para el Derecho Argentino</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Producto</h4>
+                        <a href="#benefits">Beneficios</a>
+                        <a href="#signup">Acceder</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Recursos</h4>
+                        <a href="#">Documentación</a>
+                        <a href="#">Tutoriales</a>
+                        <a href="#">Blog</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="#">Términos</a>
+                        <a href="#">Privacidad</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 JurisAI. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js?v=2"></script>
+    <script src="script.js?v=16"></script>
+</body>
+</html>
